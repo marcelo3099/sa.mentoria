@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentoria SA - Plataforma de Aprendizagem</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #eef2ff;
+            --text: #1e1b2e;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --bg-soft: #f8f8fc;
+            --success-bg: #ecfdf5;
+            --success-text: #065f46;
+            --success-border: #a7f3d0;
+            --error-bg: #fef2f2;
+            --error-text: #991b1b;
+            --error-border: #fecaca;
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 60px rgba(31, 20, 70, 0.25);
+            max-width: 820px;
+            width: 100%;
+            padding: 44px;
+            animation: fadeIn 0.35s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: var(--text);
+            margin-bottom: 4px;
+            text-align: center;
+            font-size: 28px;
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            color: var(--text);
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            font-size: 14px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: inherit;
+            background: var(--bg-soft);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+            background: white;
+        }
+
+        button {
+            background: var(--primary);
+            color: white;
+            padding: 13px 24px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.2s, transform 0.1s;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: var(--primary-dark);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        button.secondary {
+            background: var(--bg-soft);
+            color: var(--text);
+            border: 1.5px solid var(--border);
+            margin-top: 8px;
+        }
+
+        button.secondary:hover {
+            background: var(--border);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 28px;
+            background: var(--bg-soft);
+            padding: 6px;
+            border-radius: 12px;
+        }
+
+        .nav-buttons button {
+            flex: 1;
+            margin-top: 0;
+            border-radius: 8px;
+        }
+
+        .nav-buttons button.active {
+            background: var(--primary);
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);
+        }
+
+        .nav-buttons button:not(.active) {
+            background: transparent;
+            color: var(--text-muted);
+        }
+
+        .nav-buttons button.secondary {
+            border: none;
+        }
+
+        .message {
+            padding: 13px 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .message.success {
+            background: var(--success-bg);
+            color: var(--success-text);
+            border: 1px solid var(--success-border);
+            display: block;
+        }
+
+        .message.error {
+            background: var(--error-bg);
+            color: var(--error-text);
+            border: 1px solid var(--error-border);
+            display: block;
+        }
+
+        .user-info {
+            background: linear-gradient(135deg, var(--primary-light), #f5f3ff);
+            padding: 16px;
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .user-info p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .user-info strong {
+            color: var(--primary-dark);
+        }
+
+        .question-card {
+            background: white;
+            border: 1.5px solid var(--border);
+            padding: 20px;
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+            transition: box-shadow 0.2s, border-color 0.2s;
+        }
+
+        .question-card:hover {
+            box-shadow: 0 8px 20px rgba(31, 20, 70, 0.08);
+            border-color: #ddd6fe;
+        }
+
+        .question-text {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+
+        .option {
+            margin-bottom: 8px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            transition: background 0.15s;
+        }
+
+        .option:hover {
+            background: var(--bg-soft);
+        }
+
+        .option input[type="radio"] {
+            width: auto;
+            margin-right: 10px;
+            accent-color: var(--primary);
+        }
+
+        .option label {
+            display: inline;
+            margin: 0;
+            font-weight: normal;
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat {
+            background: var(--primary-light);
+            padding: 18px;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .progress-bar-track {
+            width: 100%;
+            height: 8px;
+            background: var(--border);
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 4px 0 20px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.6s ease;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .table th, .table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .table th {
+            background: var(--bg-soft);
+            font-weight: 600;
+        }
+
+        .loading {
+            text-align: center;
+            color: var(--primary);
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 Mentoria SA</h1>
+        <p class="subtitle">Plataforma de Aprendizagem - Versão Teste</p>
+
+        <div id="message" class="message"></div>
+
+        <!-- LOGIN -->
+        <div id="loginSection" class="section active">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="loginEmail" placeholder="seu@email.com">
+            </div>
+            <div class="form-group">
+                <label>Senha</label>
+                <input type="password" id="loginPassword" placeholder="Sua senha">
+            </div>
+            <button id="btnLogin">Entrar</button>
+            <button class="secondary" id="btnGoToRegister">Criar Conta</button>
+        </div>
+
+        <!-- REGISTRO -->
+        <div id="registerSection" class="section">
+            <div class="form-group">
+                <label>Nome</label>
+                <input type="text" id="registerName" placeholder="Seu nome completo">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="registerEmail" placeholder="seu@email.com">
+            </div>
+            <div class="form-group">
+                <label>Senha</label>
+                <input type="password" id="registerPassword" placeholder="Escolha uma senha">
+            </div>
+            <button id="btnRegister">Criar Conta</button>
+            <button class="secondary" id="btnGoToLogin">Voltar ao Login</button>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div id="dashboardSection" class="section">
+            <div class="user-info">
+                <p>Bem-vindo, <strong id="userName">Aluno</strong>!</p>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="active" id="btnNavPlanos">Meus Planos</button>
+                <button class="secondary" id="btnNavAvaliacoes">Avaliações</button>
+                <button class="secondary" id="btnNavTrilhas">Trilhas</button>
+                <button class="secondary" id="btnLogout">Sair</button>
+            </div>
+
+            <!-- LISTA DE PLANOS -->
+            <div id="planosContainer">
+                <h2>Planos de Estudo</h2>
+                <button id="btnNovoPlano" style="margin-bottom: 20px;">+ Novo Plano (a IA gera tudo)</button>
+                <div id="planosList"></div>
+            </div>
+
+            <!-- LISTA DE AVALIAÇÕES SOLTAS -->
+            <div id="avaliacoesContainer" style="display: none;">
+                <h2>Avaliações</h2>
+                <button id="btnNovaAvaliacao" style="margin-bottom: 20px;">+ Nova Avaliação (a IA gera)</button>
+                <div id="avaliacoesList"></div>
+            </div>
+
+            <!-- NOVA AVALIAÇÃO (pede um conteúdo, a IA gera 1 questão) -->
+            <div id="novaAvaliacaoForm" style="display: none;">
+                <h2>Nova Avaliação</h2>
+                <p style="color:#666; font-size: 13px; margin-bottom: 15px;">Cole um conteúdo (mínimo 50 caracteres) e a IA vai gerar uma questão de múltipla escolha.</p>
+                <div class="form-group">
+                    <label>Conteúdo</label>
+                    <textarea id="avaliacaoContent" placeholder="Cole aqui o conteúdo/assunto..." rows="6"></textarea>
+                </div>
+                <button id="btnGerarAvaliacao">Gerar com IA</button>
+                <button class="secondary" id="btnCancelNovaAvaliacao">Cancelar</button>
+            </div>
+
+            <!-- DETALHE DA AVALIAÇÃO -->
+            <div id="avaliacaoDetalheContainer" style="display: none;">
+                <h2>Questão</h2>
+                <div id="avaliacaoDetalheCard"></div>
+                <button id="btnVerificarResposta">Verificar Resposta</button>
+                <div id="avaliacaoResultado" style="display: none; margin-top: 16px;"></div>
+                <button class="secondary" id="btnVoltarAvaliacoes">Voltar para Avaliações</button>
+            </div>
+
+            <!-- LISTA DE TRILHAS -->
+            <div id="trilhasContainer" style="display: none;">
+                <h2>Trilhas de Aprendizagem</h2>
+                <button id="btnNovaTrilha" style="margin-bottom: 20px;">+ Nova Trilha (a IA gera)</button>
+                <div id="trilhasList"></div>
+            </div>
+
+            <!-- NOVA TRILHA (pede um conteúdo, a IA gera as etapas) -->
+            <div id="novaTrilhaForm" style="display: none;">
+                <h2>Nova Trilha</h2>
+                <p style="color:#666; font-size: 13px; margin-bottom: 15px;">Cole um conteúdo/tópico (mínimo 50 caracteres) e a IA vai gerar uma trilha com etapas progressivas.</p>
+                <div class="form-group">
+                    <label>Conteúdo</label>
+                    <textarea id="trilhaContent" placeholder="Cole aqui o conteúdo/tópico..." rows="6"></textarea>
+                </div>
+                <button id="btnGerarTrilha">Gerar com IA</button>
+                <button class="secondary" id="btnCancelNovaTrilha">Cancelar</button>
+            </div>
+
+            <!-- DETALHE DA TRILHA -->
+            <div id="trilhaDetalheContainer" style="display: none;">
+                <div id="trilhaDetalheInfo"></div>
+                <h2>Etapas</h2>
+                <div id="trilhaDetalheEtapas"></div>
+                <button id="btnDeletarTrilha" style="background: var(--error-text);">Excluir Trilha</button>
+                <button class="secondary" id="btnVoltarTrilhas">Voltar para Trilhas</button>
+            </div>
+
+            <!-- NOVO PLANO (pede só assunto + anotações, a IA gera plano + diagnóstico) -->
+            <div id="novoPlanoForm" style="display: none;">
+                <h2>Novo Plano de Estudos</h2>
+                <p style="color:#666; font-size: 13px; margin-bottom: 15px;">A IA vai gerar o cronograma de estudo e 5 questões de diagnóstico automaticamente.</p>
+                <div class="form-group">
+                    <label>Assunto</label>
+                    <input type="text" id="planSubject" placeholder="Ex: JavaScript Básico">
+                </div>
+                <div class="form-group">
+                    <label>Suas anotações (o que você já sabe/estudou)</label>
+                    <textarea id="planNotes" placeholder="Cole aqui suas anotações de estudo..." rows="5"></textarea>
+                </div>
+                <button id="btnGerarPlano">Gerar com IA</button>
+                <button class="secondary" id="btnCancelNovoPlano">Cancelar</button>
+            </div>
+
+            <!-- DETALHE DO PLANO -->
+            <div id="planoDetalheContainer" style="display: none;">
+                <div id="planoInfo"></div>
+
+                <!-- Diagnóstico ainda não respondido -->
+                <div id="planoDiagnosticoStep" style="display: none;">
+                    <h2>Avaliação Diagnóstica</h2>
+                    <div id="planoDiagQuestoesList"></div>
+                    <button id="btnEnviarDiagnosticoPlano">Enviar Respostas</button>
+                </div>
+
+                <!-- Resultado do diagnóstico -->
+                <div id="planoResultadoStep" style="display: none;">
+                    <h2>Resultado do Diagnóstico</h2>
+                    <div id="planoResultadoResumo" class="stats"></div>
+                    <p id="planoRecomendacao" style="margin-bottom: 20px;"></p>
+                </div>
+
+                <!-- Etapas + avaliação de progresso -->
+                <div id="planoEtapasStep" style="display: none;">
+                    <h2>Sua Evolução</h2>
+                    <div id="planoEvolucaoResumo" class="stats"></div>
+                    <div id="planoEvolucaoBarraTrack" class="progress-bar-track">
+                        <div id="planoEvolucaoBarraFill" class="progress-bar-fill"></div>
+                    </div>
+
+                    <h2>Etapas do Plano</h2>
+                    <div id="planoEtapasList"></div>
+                    <h2>Histórico de Avaliações de Progresso</h2>
+                    <div id="planoHistoricoProgresso"></div>
+                </div>
+
+                <button class="secondary" id="btnVoltarPlanos">Voltar para Meus Planos</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
